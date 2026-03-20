@@ -12,3 +12,11 @@ describe('GET /', () => {
     expect(res.text).toContain('Hello');
   });
 });
+
+describe('GET /health', () => {
+  it('should return healthy status', async () => {
+    const res = await request(app).get('/health');
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe('healthy');
+  });
+});
